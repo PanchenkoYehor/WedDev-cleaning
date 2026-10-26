@@ -1,7 +1,3 @@
-/* ===========================================================
-   Клінінг сім'ї Борисенків - базові стилі
-   =========================================================== */
-
 :root {
   --color-bg: #faf8f4;
   --color-bg-alt: #f1e9dd;
@@ -63,7 +59,6 @@ ul, ol { padding-left: 1.3em; }
   padding: 0 24px;
 }
 
-/* Focus visibility for accessibility */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -72,7 +67,6 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* ---------- Header ---------- */
 .site-header {
   background: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
@@ -86,7 +80,7 @@ textarea:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 16px 32px;
-  max-width: none; /* шапка на всю ширину екрана */
+  max-width: none; 
   padding: 14px clamp(20px, 4vw, 64px);
 }
 
@@ -141,7 +135,6 @@ textarea:focus-visible {
   white-space: nowrap;
 }
 
-/* ---------- Buttons ---------- */
 .btn {
   display: inline-block;
   padding: 12px 22px;
@@ -167,7 +160,6 @@ textarea:focus-visible {
 }
 .btn-outline:hover { background: var(--color-primary-light); }
 
-/* ---------- Hero ---------- */
 .hero {
   padding: 64px 0 56px;
 }
@@ -220,7 +212,6 @@ textarea:focus-visible {
   font-size: 0.92rem;
 }
 
-/* ---------- Sections ---------- */
 section,
 .page-block { padding: 48px 0; }
 
@@ -233,7 +224,6 @@ section,
   margin-bottom: 32px;
 }
 
-/* ---------- Service cards ---------- */
 .service-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -261,7 +251,6 @@ section,
   font-size: 0.95rem;
 }
 
-/* ---------- Case / blog cards ---------- */
 .case-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -284,7 +273,6 @@ section,
   font-size: 0.85rem;
 }
 
-/* ---------- Testimonials ---------- */
 .testimonial {
   border-top: 3px solid var(--color-primary);
   background: var(--color-bg);
@@ -300,7 +288,6 @@ section,
   font-size: 0.9rem;
 }
 
-/* ---------- Contact ---------- */
 .contact-layout {
   display: flex;
   gap: 48px;
@@ -360,7 +347,6 @@ input, textarea, select {
   color: var(--color-text-light);
 }
 
-/* ---------- Footer ---------- */
 .site-footer {
   border-top: 1px solid var(--color-border);
   background: var(--color-bg-alt);
@@ -399,15 +385,13 @@ input, textarea, select {
   font-size: 0.85rem;
 }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 1180px) {
   .site-header .container { flex-wrap: wrap; }
   .main-nav { order: 3; width: 100%; }
 }
 
 @media (max-width: 780px) {
-  .site-header { position: static; } /* висока шапка на телефоні не липне до верху */
-
+  .site-header { position: static; }
   .header-actions {
     width: 100%;
     justify-content: space-between;
