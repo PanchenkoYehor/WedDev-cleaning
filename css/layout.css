@@ -1,0 +1,223 @@
+/* ===========================================================
+   layout.css - розташування блоків (Flexbox і Grid)
+   Точки зміни розмітки: 900px (планшет) і 600px (телефон)
+   =========================================================== */
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.container--narrow { max-width: 760px; }
+
+/* ---------- Шапка ---------- */
+.site-header {
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Шапка трохи ширша за основний вміст: логотип, п'ять пунктів меню,
+   телефон і кнопка не вміщаються у 1080px в один рядок */
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1240px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ---------- Головний блок ---------- */
+.hero {
+  padding: 64px 0 56px;
+}
+
+.hero .container {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.hero-copy { flex: 1 1 420px; }
+.hero-media { flex: 1 1 320px; }
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.hero-points {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+  list-style: none;
+  padding: 0;
+}
+
+.hero-points li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+/* Вузький блок із заголовком на внутрішніх сторінках */
+.hero--compact { padding-bottom: 24px; }
+.hero--compact .container { display: block; }
+
+/* ---------- Секції ---------- */
+section { padding: 48px 0; }
+
+.section-alt { background: var(--color-bg-alt); }
+
+.section-center { text-align: center; }
+.section-center p { margin: 0 auto 20px; }
+
+.section-head {
+  max-width: 60ch;
+  margin-bottom: 32px;
+}
+
+/* ---------- Сітки карток ---------- */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+}
+
+/* ---------- Контакти ---------- */
+.contact-layout {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.contact-info { flex: 1 1 280px; }
+.contact-form { flex: 1 1 360px; }
+
+/* ---------- Футер ---------- */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-alt);
+  padding: 36px 0 24px;
+}
+
+.footer-grid {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-grid nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.social-links {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.footer-bottom {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* ===========================================================
+   Вузький екран (до 1200px): шапка в кілька рядків з бургером
+   =========================================================== */
+@media (max-width: 1200px) {
+  .site-header { position: static; }
+
+  .site-header .container {
+    flex-wrap: wrap;
+    row-gap: 10px;
+    max-width: var(--max-width);
+  }
+
+  .site-header .logo { order: 1; margin-right: auto; }
+  .site-header .nav-toggle { order: 2; }
+  .site-header .header-actions {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .site-header .main-nav { order: 4; width: 100%; }
+
+  .main-nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+/* ===========================================================
+   Планшет і менше (до 900px)
+   =========================================================== */
+@media (max-width: 900px) {
+  .hero { padding: 48px 0 40px; }
+
+  .hero .container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+
+  /* У колонці flex-basis працював би як висота, тому вимикаємо його */
+  .hero-copy,
+  .hero-media { flex: 0 0 auto; }
+
+  .hero-media { max-width: 420px; }
+}
+
+/* ===========================================================
+   Телефон (до 600px)
+   =========================================================== */
+@media (max-width: 600px) {
+  .container { padding: 0 16px; }
+
+  section { padding: 36px 0; }
+
+  .hero { padding: 32px 0 28px; }
+  .hero--compact { padding-bottom: 16px; }
+
+  .hero-actions .btn { flex: 1 1 100%; text-align: center; }
+
+  .hero-points { gap: 16px 24px; margin-top: 28px; }
+
+  .contact-layout { gap: 32px; }
+
+  .footer-grid { flex-direction: column; }
+}
