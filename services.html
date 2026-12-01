@@ -18,6 +18,12 @@
         Клінінг сім'ї Борисенків
       </a>
 
+      <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+      <label for="nav-toggle" class="nav-toggle">
+        <span class="visually-hidden">Меню</span>
+        <span class="burger" aria-hidden="true"></span>
+      </label>
+
       <nav class="main-nav" id="main-nav" aria-label="Основна навігація">
         <ul>
           <li><a href="index.html">Головна</a></li>
@@ -36,8 +42,8 @@
   </header>
 
   <main>
-    <section class="hero" style="padding-bottom: 24px;">
-      <div class="container" style="display:block;">
+    <section class="hero hero--compact">
+      <div class="container">
         <h1>Послуги</h1>
         <p class="hero-tagline">
           Три напрямки прибирання - оберіть свій, і ми запропонуємо формат та орієнтовну вартість
@@ -48,7 +54,7 @@
 
     <section id="apartments">
       <div class="container">
-        <article class="service-card" style="border-left-width:6px;">
+        <article class="service-card service-card--accent">
           <img src="images/icon-apartment.svg" alt="" width="56" height="56">
           <h2>Прибирання квартир</h2>
           <p>
@@ -68,7 +74,7 @@
 
     <section class="section-alt" id="houses">
       <div class="container">
-        <article class="service-card" style="border-left-width:6px;">
+        <article class="service-card service-card--accent">
           <img src="images/icon-house.svg" alt="" width="56" height="56">
           <h2>Прибирання будинків</h2>
           <p>
@@ -87,7 +93,7 @@
 
     <section id="offices">
       <div class="container">
-        <article class="service-card" style="border-left-width:6px;">
+        <article class="service-card service-card--accent">
           <img src="images/icon-office.svg" alt="" width="56" height="56">
           <h2>Прибирання офісів</h2>
           <p>
@@ -104,10 +110,66 @@
       </div>
     </section>
 
-    <section class="section-alt">
-      <div class="container" style="text-align:center;">
+    <section class="section-alt" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <h2>Що входить у кожну послугу</h2>
+          <p>Коротке порівняння трьох напрямків, щоб швидше обрати свій.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Порівняння послуг</caption>
+            <thead>
+              <tr>
+                <th scope="col">Що робимо</th>
+                <th scope="col">Квартири</th>
+                <th scope="col">Будинки</th>
+                <th scope="col">Офіси</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Вологе прибирання приміщень</th>
+                <td><span class="mark-yes" aria-hidden="true">✓</span><span class="visually-hidden">так</span></td>
+                <td><span class="mark-yes" aria-hidden="true">✓</span><span class="visually-hidden">так</span></td>
+                <td><span class="mark-yes" aria-hidden="true">✓</span><span class="visually-hidden">так</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Миття вікон</th>
+                <td><span class="mark-yes" aria-hidden="true">✓</span><span class="visually-hidden">так</span></td>
+                <td><span class="mark-yes" aria-hidden="true">✓</span><span class="visually-hidden">так</span></td>
+                <td><span class="mark-no" aria-hidden="true">–</span><span class="visually-hidden">ні</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Прибирання після ремонту (за запитом)</th>
+                <td><span class="mark-yes" aria-hidden="true">✓</span><span class="visually-hidden">так</span></td>
+                <td><span class="mark-yes" aria-hidden="true">✓</span><span class="visually-hidden">так</span></td>
+                <td><span class="mark-no" aria-hidden="true">–</span><span class="visually-hidden">ні</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Тераса, ганок, прилегла територія</th>
+                <td><span class="mark-no" aria-hidden="true">–</span><span class="visually-hidden">ні</span></td>
+                <td><span class="mark-yes" aria-hidden="true">✓</span><span class="visually-hidden">так</span></td>
+                <td><span class="mark-no" aria-hidden="true">–</span><span class="visually-hidden">ні</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Гнучкий графік (1–5 разів на тиждень)</th>
+                <td><span class="mark-no" aria-hidden="true">–</span><span class="visually-hidden">ні</span></td>
+                <td><span class="mark-no" aria-hidden="true">–</span><span class="visually-hidden">ні</span></td>
+                <td><span class="mark-yes" aria-hidden="true">✓</span><span class="visually-hidden">так</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Знак «–» означає, що це не входить у стандартний формат; за потреби обговоримо окремо.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container section-center">
         <h2>Не знаєте, який формат обрати?</h2>
-        <p style="margin: 0 auto 20px;">Зателефонуйте або напишіть нам - підберемо формат і назвемо орієнтовну вартість за 5 хвилин.</p>
+        <p>Зателефонуйте або напишіть нам - підберемо формат і назвемо орієнтовну вартість за 5 хвилин.</p>
         <a class="btn btn-primary" href="contacts.html#form">Написати нам</a>
       </div>
     </section>
