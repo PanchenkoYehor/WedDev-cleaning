@@ -13,6 +13,8 @@
   --color-border: #e3ddd0;
   --color-error: #b3261e;
   --color-error-bg: #fdf0ee;
+  --color-surface: #fff;          /* фон карток і полів форми */
+  --color-zebra: rgba(241, 233, 221, 0.45); /* парні рядки таблиці */
 
   --font-display: "Quicksand", sans-serif;
   --font-body: "Inter", sans-serif;
@@ -35,7 +37,23 @@ body {
   color: var(--color-text);
   background: var(--color-bg);
   line-height: 1.6;
-  font-size: 17px;
+  font-size: 1.0625rem; /* 17px; у rem, щоб працювала зміна шрифту стрілками (main.js) */
+}
+
+/* ---------- Темна тема (клас dark-theme ставить main.js) ---------- */
+body.dark-theme {
+  --color-bg: #1b2321;
+  --color-bg-alt: #222d2a;
+  --color-primary-dark: #8fd8c9;
+  --color-primary-light: #24403a;
+  --color-text: #e9e6df;
+  --color-text-light: #a9b2ad;
+  --color-border: #38443f;
+  --color-error: #ff8a80;
+  --color-error-bg: #3a2422;
+  --color-surface: #26302d;
+  --color-zebra: rgba(255, 255, 255, 0.04);
+  color-scheme: dark;
 }
 
 /* ---------- Заголовки, абзаци, посилання, списки ---------- */

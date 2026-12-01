@@ -10,18 +10,21 @@
   gap: 10px;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: 18px;
   color: var(--color-primary-dark);
   text-decoration: none;
   white-space: nowrap;
 }
+
+/* Шрифти в шапці задані в px, а не в rem: тоді збільшення шрифту
+   стрілками (main.js) змінює текст сторінки, але не ламає шапку */
 
 .logo img { width: 36px; height: 36px; }
 
 .main-nav a {
   text-decoration: none;
   color: var(--color-text);
-  font-size: 0.95rem;
+  font-size: 15px;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -38,11 +41,11 @@
 }
 
 /* Компактніша кнопка й телефон у шапці, щоб усе вмістилось в один рядок */
-.header-actions .phone-link { font-size: 0.95rem; }
+.header-actions .phone-link { font-size: 15px; }
 
 .header-actions .btn {
   padding: 10px 18px;
-  font-size: 0.95rem;
+  font-size: 15px;
   white-space: nowrap;
 }
 
@@ -65,8 +68,36 @@
   height: 46px;
   border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--color-surface);
   cursor: pointer;
+}
+
+/* ---------- Кнопка зміни теми ---------- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-primary-dark);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.theme-toggle:hover { border-color: var(--color-primary); }
+
+/* ---------- Підсвітка меню при наведенні (клас ставить main.js) ---------- */
+.main-nav a { border-radius: 6px; transition: background 0.15s, color 0.15s; }
+
+.main-nav a.is-hovered {
+  color: var(--color-primary-dark);
+  background: var(--color-primary-light);
+  box-shadow: 0 0 0 6px var(--color-primary-light);
 }
 
 .burger,
@@ -119,6 +150,7 @@
   color: #fff;
 }
 .btn-primary:hover { background: var(--color-primary-dark); color: #fff; }
+.dark-theme .btn-primary:hover { background: #25806f; }
 
 .btn-outline {
   background: transparent;
@@ -277,7 +309,7 @@ tbody th {
 
 tbody th { font-weight: 500; }
 
-tbody tr:nth-child(even) { background: rgba(241, 233, 221, 0.45); }
+tbody tr:nth-child(even) { background: var(--color-zebra); }
 tbody tr:last-child th,
 tbody tr:last-child td { border-bottom: 0; }
 
@@ -321,7 +353,7 @@ select {
   padding: 11px 12px;
   border: 1px solid var(--color-border);
   border-radius: 6px;
-  background: #fff;
+  background: var(--color-surface);
   color: var(--color-text);
   width: 100%;
 }
@@ -342,22 +374,88 @@ textarea {
   font-size: 0.85rem;
 }
 
-/* Помилка показується, коли користувач уже ввів або залишив поле
-   і воно не проходить перевірку (HTML5-атрибути required, minlength,
-   pattern, type="email"). */
-input:user-invalid,
-textarea:user-invalid {
+/* Без JavaScript: помилка показується, коли користувач уже ввів або
+   залишив поле і воно не проходить перевірку HTML5 (required, minlength,
+   pattern, type="email"). Коли працює main.js, у форми є клас
+   js-validation, і перевіряє вже скрипт (класи has-error / is-valid). */
+form:not(.js-validation) input:user-invalid,
+form:not(.js-validation) textarea:user-invalid,
+.form-field.has-error input,
+.form-field.has-error textarea {
   border-color: var(--color-error);
   background: var(--color-error-bg);
 }
 
-input:user-invalid ~ .field-error,
-textarea:user-invalid ~ .field-error {
+form:not(.js-validation) input:user-invalid ~ .field-error,
+form:not(.js-validation) textarea:user-invalid ~ .field-error,
+.form-field.has-error .field-error {
   display: block;
 }
 
-input:user-valid,
-textarea:user-valid { border-color: var(--color-primary); }
+form:not(.js-validation) input:user-valid,
+form:not(.js-validation) textarea:user-valid,
+.form-field.is-valid input,
+.form-field.is-valid textarea { border-color: var(--color-primary); }
+
+/* Блок повідомлень після надсилання */
+.form-status:empty { display: none; }
+
+.form-status {
+  padding: 14px 16px;
+  border-radius: 6px;
+  border: 1px solid;
+}
+
+.form-status p { margin: 4px 0 0; }
+
+.form-status--success {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+
+.form-status--error {
+  border-color: var(--color-error);
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+/* ---------- Елементи, які додає main.js ---------- */
+.more-toggle { margin-bottom: 1.5em; }
+
+.work-status {
+  margin: 0 auto 40px;
+  padding: 14px 18px;
+  max-width: none;
+  border-radius: 6px;
+  border-left: 4px solid var(--color-primary);
+  background: var(--color-primary-light);
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+
+.work-status--closed { border-left-color: var(--color-text-light); background: var(--color-bg-alt); }
+
+.footer-date { display: block; margin-top: 4px; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 20px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--color-primary-dark);
+  color: var(--color-bg);
+  font-weight: 600;
+  font-size: 0.95rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 20;
+}
+
+.toast--visible { opacity: 1; transform: translate(-50%, 0); }
 
 .form-note {
   font-size: 0.85rem;
@@ -395,9 +493,9 @@ textarea:user-valid { border-color: var(--color-primary); }
    Телефон (до 600px)
    =========================================================== */
 @media (max-width: 600px) {
-  body { font-size: 16px; }
+  body { font-size: 1rem; }
 
-  .logo { font-size: 1.05rem; }
+  .logo { font-size: 17px; }
 
   .header-actions { flex-wrap: wrap; gap: 8px 14px; }
 

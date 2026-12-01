@@ -26,7 +26,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
   max-width: 1240px;
   padding-top: 14px;
   padding-bottom: 14px;
@@ -35,7 +35,7 @@
 .main-nav ul {
   list-style: none;
   display: flex;
-  gap: 18px;
+  gap: 16px;
   margin: 0;
   padding: 0;
 }
@@ -43,7 +43,7 @@
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 
 /* ---------- Головний блок ---------- */
@@ -169,13 +169,14 @@ section { padding: 48px 0; }
   }
 
   .site-header .logo { order: 1; margin-right: auto; }
-  .site-header .nav-toggle { order: 2; }
+  .site-header .theme-toggle { order: 2; }
+  .site-header .nav-toggle { order: 3; }
   .site-header .header-actions {
-    order: 3;
+    order: 4;
     width: 100%;
     justify-content: space-between;
   }
-  .site-header .main-nav { order: 4; width: 100%; }
+  .site-header .main-nav { order: 5; width: 100%; }
 
   .main-nav ul {
     flex-direction: column;
