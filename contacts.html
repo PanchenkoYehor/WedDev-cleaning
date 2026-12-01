@@ -18,6 +18,12 @@
         Клінінг сім'ї Борисенків
       </a>
 
+      <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+      <label for="nav-toggle" class="nav-toggle">
+        <span class="visually-hidden">Меню</span>
+        <span class="burger" aria-hidden="true"></span>
+      </label>
+
       <nav class="main-nav" id="main-nav" aria-label="Основна навігація">
         <ul>
           <li><a href="index.html">Головна</a></li>
@@ -36,8 +42,8 @@
   </header>
 
   <main>
-    <section class="hero" style="padding-bottom: 24px;">
-      <div class="container" style="display:block;">
+    <section class="hero hero--compact">
+      <div class="container">
         <h1>Контакти</h1>
         <p class="hero-tagline">
           Найшвидше - зателефонувати або написати у Viber. Або залиште заявку нижче, і ми
@@ -82,17 +88,25 @@
           <h2 id="form">Залишити заявку</h2>
 
           <form action="#" method="post">
-            <div>
+            <div class="form-field">
               <label for="name">Ім'я</label>
-              <input type="text" id="name" name="name" required autocomplete="name">
+              <input type="text" id="name" name="name" required minlength="3" maxlength="50" autocomplete="name" placeholder="Як до вас звертатись">
+              <span class="field-error">Введіть ім'я - щонайменше 3 символи.</span>
             </div>
 
-            <div>
+            <div class="form-field">
               <label for="phone">Телефон</label>
-              <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="+380 ...">
+              <input type="tel" id="phone" name="phone" required pattern="\+?[0-9\s\-\(\)]{10,20}" autocomplete="tel" placeholder="+380 ...">
+              <span class="field-error">Введіть номер телефону, наприклад +38 097 123 45 67.</span>
             </div>
 
-            <div>
+            <div class="form-field">
+              <label for="email">Email <span class="field-optional">(необов'язково)</span></label>
+              <input type="email" id="email" name="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" autocomplete="email" placeholder="name@example.com">
+              <span class="field-error">Введіть email у форматі name@example.com.</span>
+            </div>
+
+            <div class="form-field">
               <label for="service">Тип об'єкта</label>
               <select id="service" name="service">
                 <option value="apartment">Квартира</option>
@@ -102,9 +116,10 @@
               </select>
             </div>
 
-            <div>
+            <div class="form-field">
               <label for="message">Повідомлення</label>
-              <textarea id="message" name="message" rows="4" placeholder="Площа, бажана дата, побажання"></textarea>
+              <textarea id="message" name="message" rows="4" required minlength="10" maxlength="500" placeholder="Площа, бажана дата, побажання"></textarea>
+              <span class="field-error">Напишіть щонайменше 10 символів.</span>
             </div>
 
             <button type="submit" class="btn btn-primary">Надіслати заявку</button>
