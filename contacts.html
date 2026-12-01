@@ -8,6 +8,7 @@
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
 
@@ -38,6 +39,11 @@
         <a class="phone-link" href="tel:+380971234567">+38 (097) 123-45-67</a>
         <a class="btn btn-primary" href="contacts.html#form">Замовити дзвінок</a>
       </div>
+
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" title="Змінити тему">
+        <span class="visually-hidden">Змінити тему</span>
+        <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+      </button>
     </div>
   </header>
 
@@ -123,6 +129,7 @@
             </div>
 
             <button type="submit" class="btn btn-primary">Надіслати заявку</button>
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
             <p class="form-note">
               Натискаючи «Надіслати», ви погоджуєтесь на обробку персональних даних для зв'язку з вами.
             </p>
