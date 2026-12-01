@@ -8,7 +8,7 @@
 ## Структура
 
 ```
-zatyshok-clining/
+WedDev-cleaning/
 ├── images/          # SVG-логотип, іконки, ілюстрації
 ├── css/
 │   ├── style.css       # головний файл, підключає решту через @import
